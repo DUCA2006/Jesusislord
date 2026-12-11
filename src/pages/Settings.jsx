@@ -1,32 +1,25 @@
 import { Link, useNavigate } from "react-router-dom";
-import { ChevronRight, LogOut, Pencil, RotateCcw } from "lucide-react";
+import { ChevronRight, LogOut, Pencil } from "lucide-react";
+
 import AppLayout from "../components/AppLayout.jsx";
 import PageHeader from "../components/PageHeader.jsx";
 import { useAuth } from "../context/AuthContext.jsx";
-import { useToast } from "../context/ToastContext.jsx";
 
 export default function Settings() {
-  const { profile, signOut, resetDemo } = useAuth();
-  const { showToast } = useToast();
+  const { profile, signOut } = useAuth();
   const navigate = useNavigate();
-
+  
   function handleSignOut() {
     signOut();
     navigate("/", { replace: true });
   }
-
-  function handleResetDemo() {
-    resetDemo();
-    showToast("Demo data cleared");
-    navigate("/", { replace: true });
-  }
-
+  
   const links = [
     { to: "/help", label: "Help" },
     { to: "/privacy", label: "Privacy policy" },
     { to: "/terms", label: "Terms of service" },
   ];
-
+  
   return (
     <AppLayout>
       <PageHeader title="Settings" showBack={false} />
@@ -40,12 +33,19 @@ export default function Settings() {
             .map((word) => word[0].toUpperCase())
             .join("") || "?"}
         </div>
+
         <div className="min-w-0 flex-1">
-          <p className="truncate font-semibold">{profile.displayName || "Your account"}</p>
+          <p className="truncate font-semibold">
+            {profile.displayName || "Your account"}
+          </p>
+
           <p className="truncate text-sm text-muted">
-            {profile.username ? `doMeSmallThing.app/${profile.username}` : "Finish setting up your page"}
+            {profile.username
+              ? `doMeSmallThing.app/${profile.username}`
+              : "Finish setting up your page"}
           </p>
         </div>
+
         <Link
           to="/edit-profile"
           aria-label="Edit profile"
@@ -68,7 +68,7 @@ export default function Settings() {
         ))}
       </section>
 
-      <section className="card mt-4 space-y-3">
+      <section className="card mt-4">
         <button
           type="button"
           onClick={handleSignOut}
@@ -76,14 +76,6 @@ export default function Settings() {
         >
           <LogOut size={16} />
           Sign out
-        </button>
-        <button
-          type="button"
-          onClick={handleResetDemo}
-          className="flex w-full items-center justify-center gap-2 rounded-pill px-6 py-2.5 text-sm font-medium text-muted transition hover:text-paper"
-        >
-          <RotateCcw size={16} />
-          Clear demo data
         </button>
       </section>
 
