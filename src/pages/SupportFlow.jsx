@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, Navigate, useNavigate, useParams } from "react-router-dom";
+import { Link, Navigate, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { ArrowRight, ShieldCheck } from "lucide-react";
 import PublicHeader from "../components/PublicHeader.jsx";
 import PageHeader from "../components/PageHeader.jsx";
@@ -11,6 +11,7 @@ const PLATFORM_FEE_RATE = 0.05;
 
 export default function SupportFlow() {
   const { username } = useParams();
+  const [searchParams] = useSearchParams();
   const navigate = useNavigate();
   const { showToast } = useToast();
 
@@ -18,8 +19,14 @@ export default function SupportFlow() {
     (item) => item.username.toLowerCase() === (username || "").toLowerCase()
   );
 
-  const [amount, setAmount] = useState(suggestedAmounts[1]);
-  const [customAmount, setCustomAmount] = useState("");
+  // Read an amount passed from the profile page, e.g. ?amount=2500
+  const requested = Number(searchParams.get("amount")) || 0;
+  const isPreset = suggestedAmounts.includes(requested);
+
+  const [amount, setAmount] = useState(isPreset ? requested : suggestedAmounts[1]);
+  const [customAmount, setCustomAmount] = useState(
+    requested && !isPreset ? String(requested) : ""
+  );
   const [name, setName] = useState("");
   const [message, setMessage] = useState("");
   const [anonymous, setAnonymous] = useState(false);
@@ -47,6 +54,7 @@ export default function SupportFlow() {
         displayName: creator.displayName,
         amount: effectiveAmount,
         name: anonymous ? "Anonymous" : name.trim() || "Anonymous",
+        message: message.trim(),
       },
     });
   }
