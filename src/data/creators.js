@@ -1,31 +1,101 @@
 export const categories = [
-  
   "Content creator",
-  
   "Developer",
-  
   "Writer",
-  
   "Student",
-  
   "Musician",
-  
   "Designer",
-  
   "Small business",
-  
   "Other",
-  
 ];
 
 export const suggestedAmounts = [500, 1000, 2500, 5000];
 
-// No fictional creators.
+export const creators = [
+  {
+    username: "nelson",
+    displayName: "Nelson Ade",
+    category: "Developer",
+    bio: "I build simple tools for Nigerian small businesses. Every coffee helps me keep learning in public.",
+    initials: "NA",
+    accent: "#05E177",
+    totalReceived: 285000,
+    supporters: 146,
+    featured: true,
+    isNew: false,
+    socials: { instagram: "nelsonade", x: "nelsonade", youtube: "", website: "nelsonade.dev" },
+  },
+  {
+    username: "adaeze",
+    displayName: "Adaeze Okafor",
+    category: "Writer",
+    bio: "Short stories and essays about life in Lagos. New piece every Friday.",
+    initials: "AO",
+    accent: "#F7F7F2",
+    totalReceived: 132000,
+    supporters: 89,
+    featured: true,
+    isNew: false,
+    socials: { instagram: "adaezrites", x: "adaezewrites", youtube: "", website: "" },
+  },
+  {
+    username: "tunde",
+    displayName: "Tunde Bello",
+    category: "Musician",
+    bio: "Afrobeats producer and singer. Behind-the-scenes beats, demos and live sessions.",
+    initials: "TB",
+    accent: "#05E177",
+    totalReceived: 97500,
+    supporters: 63,
+    featured: true,
+    isNew: false,
+    socials: { instagram: "tundebeats", x: "", youtube: "tundebeats", website: "" },
+  },
+  {
+    username: "chiamaka",
+    displayName: "Chiamaka Eze",
+    category: "Designer",
+    bio: "Brand identities for founders who want to look premium without spending a fortune.",
+    initials: "CE",
+    accent: "#F7F7F2",
+    totalReceived: 41000,
+    supporters: 27,
+    featured: false,
+    isNew: true,
+    socials: { instagram: "chiamakadesigns", x: "", youtube: "", website: "" },
+  },
+  {
+    username: "emeka",
+    displayName: "Emeka Nwosu",
+    category: "Content creator",
+    bio: "Weekly videos on personal finance for young Nigerians.",
+    initials: "EN",
+    accent: "#05E177",
+    totalReceived: 18500,
+    supporters: 19,
+    featured: false,
+    isNew: true,
+    socials: { instagram: "", x: "emekanwosu", youtube: "emekanwosu", website: "" },
+  },
+  {
+    username: "zainab",
+    displayName: "Zainab Musa",
+    category: "Student",
+    bio: "Final-year medical student sharing study notes and exam tips.",
+    initials: "ZM",
+    accent: "#F7F7F2",
+    totalReceived: 7200,
+    supporters: 12,
+    featured: false,
+    isNew: true,
+    socials: { instagram: "zainabstudies", x: "", youtube: "", website: "" },
+  },
+];
 
-// Real creators will appear here after Supabase integration.
-
-export const creators = [];
-
-// No fictional supporter activity.
-
-export const recentSupport = [];
+// Recent supporter activity used on the dashboard and creator profile.
+export const recentSupport = [
+  { id: 1, name: "Anonymous", amount: 1000, message: "Keep building!", time: "2 hours ago" },
+  { id: 2, name: "Ifeoma", amount: 2500, message: "Your last article changed my week.", time: "Yesterday" },
+  { id: 3, name: "Kola", amount: 500, message: "", time: "2 days ago" },
+  { id: 4, name: "Anonymous", amount: 5000, message: "Thank you for the tutorials.", time: "4 days ago" },
+];

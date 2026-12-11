@@ -1,141 +1,147 @@
-import { Link, useParams } from 'react-router-dom';
-import { ArrowLeft, Coffee, Share2, Sparkles } from 'lucide-react';
-import { creators, suggestedAmounts } from '../data/creators';
-import { useToast } from '../context/ToastContext';
+import { Link, useParams } from "react-router-dom";
+import { Eye, Heart, Users } from "lucide-react";
+import PublicHeader from "../components/PublicHeader.jsx";
+import { useAuth } from "../context/AuthContext.jsx";
+import { creators, recentSupport } from "../data/creators.js";
+import { formatNaira } from "../utils/format.js";
 
-const formatNaira = (amount) =>
-  new Intl.NumberFormat('en-NG', {
-    style: 'currency',
-    currency: 'NGN',
-    maximumFractionDigits: 0,
-  }).format(amount);
+function socialLabel(key, value) {
+  if (!value) return null;
+  if (key === "website") return value;
+  return `@${value}`;
+}
 
 export default function CreatorProfile() {
   const { username } = useParams();
-  const { showToast } = useToast();
+  const { profile, signedIn } = useAuth();
 
-  const creator = creators.find(
-    (item) => item.username?.toLowerCase() === username?.toLowerCase()
-  );
+  const isOwnPage =
+    signedIn && profile.username && profile.username.toLowerCase() === (username || "").toLowerCase();
+
+  const creator = isOwnPage
+    ? {
+        username: profile.username,
+        displayName: profile.displayName,
+        category: profile.category,
+        bio: profile.bio || "This creator hasn't added a bio yet.",
+        initials:
+          profile.displayName
+            .split(" ")
+            .filter(Boolean)
+            .slice(0, 2)
+            .map((word) => word[0].toUpperCase())
+            .join("") || "?",
+        totalReceived: 285000,
+        supporters: 146,
+        profileViews: 3240,
+        socials: profile.socials,
+      }
+    : (() => {
+        const found = creators.find(
+          (item) => item.username.toLowerCase() === (username || "").toLowerCase()
+        );
+        if (!found) return null;
+        return { ...found, profileViews: 1240 };
+      })();
 
   if (!creator) {
     return (
-      <main className="min-h-screen bg-[#0E100F] px-5 py-16 text-[#F7F7F2]">
-        <div className="mx-auto max-w-md rounded-2xl border border-[#262B28] bg-[#161917] p-6 text-center">
-          <h1 className="text-xl font-semibold">Creator not found</h1>
-          <p className="mt-2 text-sm text-[#9AA39C]">
-            This page may have moved, or the username is incorrect.
+      <div className="min-h-dvh bg-ink text-paper">
+        <PublicHeader />
+        <main className="mx-auto flex max-w-md flex-col items-center px-5 py-24 text-center">
+          <p className="text-sm font-semibold uppercase tracking-widest text-brand">Not found</p>
+          <h1 className="mt-3 text-3xl font-bold">No page for @{username}</h1>
+          <p className="mt-3 text-muted">
+            This link may be old or mistyped. Discover creators who are already receiving support.
           </p>
-          <Link
-            to="/"
-            className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#05E177] px-5 py-3 text-sm font-semibold text-[#0E100F]"
-          >
-            <ArrowLeft size={16} />
-            Back to home
+          <Link to="/discover" className="btn-primary mt-8">
+            Discover creators
           </Link>
-        </div>
-      </main>
+        </main>
+      </div>
     );
   }
 
-  const handleShare = async () => {
-    const url = window.location.href;
-    try {
-      if (navigator.share) {
-        await navigator.share({
-          title: `Support ${creator.displayName} on doMeSmallThing`,
-          url,
-        });
-      } else {
-        await navigator.clipboard.writeText(url);
-        showToast('Profile link copied');
-      }
-    } catch {
-      // The user closed the share sheet. No action needed.
-    }
-  };
+  const stats = [
+    { label: "Received", value: formatNaira(creator.totalReceived), icon: Heart },
+    { label: "Supporters", value: creator.supporters, icon: Users },
+    { label: "Views", value: creator.profileViews.toLocaleString("en-NG"), icon: Eye },
+  ];
+
+  const socialEntries = Object.entries(creator.socials || {}).filter(([, value]) => value);
 
   return (
-    <main className="min-h-screen bg-[#0E100F] text-[#F7F7F2]">
-      <div className="mx-auto flex min-h-screen w-full max-w-md flex-col px-5 pb-32 pt-6">
-        <header className="flex items-center justify-between">
-          <Link
-            to="/"
-            aria-label="Back to home"
-            className="flex h-11 w-11 items-center justify-center rounded-full border border-[#262B28] bg-[#161917] text-[#9AA39C] transition hover:text-[#F7F7F2]"
-          >
-            <ArrowLeft size={18} />
-          </Link>
-          <button
-            type="button"
-            onClick={handleShare}
-            aria-label="Share profile"
-            className="flex h-11 w-11 items-center justify-center rounded-full border border-[#262B28] bg-[#161917] text-[#9AA39C] transition hover:text-[#F7F7F2]"
-          >
-            <Share2 size={18} />
-          </button>
-        </header>
-
-        <section className="mt-10 flex flex-col items-center text-center">
-          <div className="relative">
-            <div
-              className="flex h-28 w-28 items-center justify-center rounded-full border border-[#262B28] bg-[#161917] text-3xl font-semibold"
-              style={{ color: creator.accent }}
-              aria-hidden="true"
-            >
-              {creator.initials}
-            </div>
-            <span className="absolute -bottom-1 -right-1 flex h-9 w-9 items-center justify-center rounded-full border-4 border-[#0E100F] bg-[#05E177] text-[#0E100F]">
-              <Sparkles size={16} />
-            </span>
+    <div className="min-h-dvh bg-ink text-paper">
+      <PublicHeader />
+      <main className="mx-auto max-w-xl px-5 py-10">
+        <section className="card text-center">
+          <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-brand text-xl font-bold text-ink">
+            {creator.initials}
           </div>
-
-          <p className="mt-6 text-xs font-medium uppercase tracking-[0.2em] text-[#05E177]">
-            {creator.category}
+          <h1 className="mt-4 text-2xl font-bold tracking-tight">{creator.displayName}</h1>
+          <p className="mt-1 text-sm text-muted">
+            @{creator.username} · {creator.category}
           </p>
-          <h1 className="mt-2 text-2xl font-semibold tracking-tight">
-            {creator.displayName}
-          </h1>
-          <p className="mt-1 text-sm text-[#9AA39C]">@{creator.username}</p>
-          <p className="mt-5 max-w-sm text-sm leading-relaxed text-[#9AA39C]">
-            {creator.bio}
-          </p>
-
-          <p className="mt-5 text-xs text-[#9AA39C]">
-            {creator.supporters} supporters
-          </p>
+          <p className="mx-auto mt-4 max-w-md text-sm leading-relaxed text-muted">{creator.bio}</p>
+          {isOwnPage ? (
+            <Link to="/dashboard" className="btn-secondary mt-6 w-full text-sm">
+              This is your page — open dashboard
+            </Link>
+          ) : (
+            <Link to={`/${creator.username}/support`} className="btn-primary mt-6 w-full">
+              <Heart size={18} />
+              Support {creator.displayName.split(" ")[0]}
+            </Link>
+          )}
         </section>
 
-        <section className="mt-10 rounded-2xl border border-[#262B28] bg-[#161917] p-5">
-          <h2 className="text-sm font-semibold">Show some love</h2>
-          <p className="mt-1 text-sm text-[#9AA39C]">
-            Small support helps creators keep going. Choose an amount and send a thank-you note.
-          </p>
-          <div className="mt-4 grid grid-cols-2 gap-3">
-            {suggestedAmounts.map((amount) => (
-              <Link
-                key={amount}
-                to={`/${creator.username}/support?amount=${amount}`}
-                className="rounded-xl border border-[#262B28] bg-[#0E100F] py-3 text-center text-sm font-semibold transition hover:border-[#05E177]"
-              >
-                {formatNaira(amount)}
-              </Link>
+        <section className="mt-4 grid grid-cols-3 gap-3">
+          {stats.map(({ label, value, icon: Icon }) => (
+            <div key={label} className="card !p-4 text-center">
+              <Icon size={18} className="mx-auto text-brand" />
+              <p className="mt-2 text-base font-bold leading-tight">{value}</p>
+              <p className="mt-1 text-xs text-muted">{label}</p>
+            </div>
+          ))}
+        </section>
+
+        {socialEntries.length > 0 && (
+          <section className="card mt-4">
+            <h2 className="font-semibold">Find {creator.displayName.split(" ")[0]} elsewhere</h2>
+            <div className="mt-3 flex flex-wrap gap-2">
+              {socialEntries.map(([key, value]) => (
+                <span
+                  key={key}
+                  className="rounded-pill border border-ink-border bg-ink px-3 py-1.5 text-sm text-muted"
+                >
+                  {socialLabel(key, value)}
+                </span>
+              ))}
+            </div>
+          </section>
+        )}
+
+        <section className="mt-8">
+          <h2 className="mb-4 text-lg font-semibold">Recent support</h2>
+          <div className="space-y-3">
+            {recentSupport.slice(0, 3).map((item) => (
+              <div key={item.id} className="card flex gap-4 !p-4">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-soft text-brand">
+                  <Heart size={18} />
+                </div>
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-center justify-between gap-3">
+                    <p className="font-semibold">{item.name}</p>
+                    <p className="font-bold text-brand">{formatNaira(item.amount)}</p>
+                  </div>
+                  {item.message && <p className="mt-1 text-sm text-muted">"{item.message}"</p>}
+                  <p className="mt-1 text-xs text-muted">{item.time}</p>
+                </div>
+              </div>
             ))}
           </div>
         </section>
-      </div>
-
-      <div className="fixed inset-x-0 bottom-0 border-t border-[#262B28] bg-[#0E100F]/95 px-5 pb-[max(env(safe-area-inset-bottom),1rem)] pt-4 backdrop-blur">
-        <div className="mx-auto max-w-md">
-          <Link
-            to={`/${creator.username}/support`}
-            className="flex w-full items-center justify-center gap-2 rounded-full bg-[#05E177] px-6 py-4 text-base font-semibold text-[#0E100F] transition hover:brightness-110"
-          >
-            <Coffee size={18} />
-            Support {creator.displayName}
-          </Link>
-        </div>
-      </div>
-    </main>
+      </main>
+    </div>
   );
 }

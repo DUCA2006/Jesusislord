@@ -4,53 +4,35 @@ import PublicHeader from "../components/PublicHeader.jsx";
 import { formatNaira } from "../utils/format.js";
 
 export default function SupportSuccess() {
-  const { state } = useLocation();
+  const location = useLocation();
+  const { username, displayName, amount, name } = location.state || {};
 
-  // If someone opens this page directly, there is no support to show.
-  if (!state?.displayName) {
+  if (!username || !amount) {
     return <Navigate to="/discover" replace />;
   }
-
-  const { username, displayName, amount, name, message } = state;
 
   return (
     <div className="min-h-dvh bg-ink text-paper">
       <PublicHeader />
       <main className="mx-auto flex max-w-md flex-col items-center px-5 py-16 text-center">
-        <div className="flex h-24 w-24 items-center justify-center rounded-full border border-brand/40 bg-brand-soft">
-          <CheckCircle2 size={44} className="text-brand" />
+        <div className="flex h-20 w-20 items-center justify-center rounded-full bg-brand-soft text-brand">
+          <CheckCircle2 size={40} />
         </div>
-
-        <p className="mt-8 text-xs font-medium uppercase tracking-[0.2em] text-brand">
-          Demo complete
+        <h1 className="mt-6 text-3xl font-bold tracking-tight">Thank you{name ? `, ${name}` : ""}!</h1>
+        <p className="mt-3 text-lg text-muted">
+          You supported <span className="font-semibold text-paper">{displayName}</span> with{" "}
+          <span className="font-bold text-brand">{formatNaira(amount)}</span>.
         </p>
-        <h1 className="mt-3 text-2xl font-semibold tracking-tight">
-          Thank you, {name}
-        </h1>
-        <p className="mt-4 text-sm leading-relaxed text-muted">
-          You sent{" "}
-          <span className="font-semibold text-paper">{formatNaira(amount)}</span> to{" "}
-          <span className="font-semibold text-paper">{displayName}</span>. Small support,
-          big impact.
-        </p>
-
-        {message && (
-          <blockquote className="card mt-6 w-full text-left text-sm italic text-muted">
-            “{message}”
-          </blockquote>
-        )}
-
-        <div className="mt-6 flex items-center gap-2 rounded-full border border-ink-border bg-surface px-4 py-2 text-xs text-muted">
+        <p className="mt-2 flex items-center gap-1.5 text-sm text-muted">
           <Heart size={14} className="text-brand" />
-          doMeSmallThing
-        </div>
-
-        <div className="mt-10 flex w-full flex-col gap-3">
+          Small support, big impact.
+        </p>
+        <div className="mt-8 flex w-full flex-col gap-3">
           <Link to={`/${username}`} className="btn-primary w-full">
-            Back to {displayName.split(" ")[0]}
+            Back to {displayName.split(" ")[0]}&apos;s page
           </Link>
           <Link to="/discover" className="btn-secondary w-full">
-            Discover creators
+            Discover more creators
           </Link>
         </div>
       </main>
