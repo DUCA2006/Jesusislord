@@ -71,7 +71,7 @@ return (
         Made for Nigerian creators
       </span>
       <h1 className="mt-6 text-4xl font-bold leading-tight tracking-tight md:text-5xl">
-        Small Support. <span className="text-brand">Big Impact.</span>
+        Small Support. <span className="text-brand">Big 😂😂 yesImpact.</span>
       </h1>
       <p className="mt-5 max-w-md text-lg leading-relaxed text-muted">
         Support the people you believe in. A little something can make a big difference.
