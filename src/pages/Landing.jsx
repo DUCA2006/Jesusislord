@@ -1,4 +1,4 @@
-import { Link } from “react-router-dom”;
+import { Link } from "react-router-dom";
 import {
 ArrowRight,
 Heart,
@@ -8,59 +8,61 @@ Sparkles,
 Users,
 Wallet,
 Zap,
-} from “lucide-react”;
-import PublicHeader from “../components/PublicHeader.jsx”;
-import Logo from “../components/Logo.jsx”;
+} from "lucide-react";
+import PublicHeader from "../components/PublicHeader.jsx";
+import Logo from "../components/Logo.jsx";
 
 const steps = [
 {
-title: “Create your page”,
-text: “Sign in with Google, add your name, photo and a short bio. It takes about two minutes.”,
+title: "Create your page",
+text: "Sign in with Google, add your name, photo and a short bio. It takes about two minutes.",
 },
 {
-title: “Share your link”,
-text: “Put your doMeSmallThing link in your bio, videos, newsletter or chats.”,
+title: "Share your link",
+text: "Put your doMeSmallThing link in your bio, videos, newsletter or chats.",
 },
 {
-title: “Receive support”,
-text: “Supporters choose an amount in naira, add a note if they like, and pay securely.”,
+title: "Receive support",
+text: "Supporters choose an amount in naira, add a note if they like, and pay securely.",
 },
 ];
 
 const features = [
-{ icon: Zap, title: “Set up in minutes”, text: “No long forms. Only the details your supporters actually need to see.” },
-{ icon: Smartphone, title: “Built for phones”, text: “Everything works on mobile, so you can manage your page from anywhere.” },
-{ icon: Wallet, title: “Naira-first”, text: “Amounts are shown in Nigerian Naira, with suggested amounts that feel natural.” },
-{ icon: ShieldCheck, title: “Secure payments”, text: “Payments will be verified on the server to protect creators and supporters.” },
-{ icon: Users, title: “Supporter messages”, text: “Supporters can leave a short note, and creators can read their messages.” },
-{ icon: Sparkles, title: “A page that looks premium”, text: “A clean personal page you can share anywhere, with no clutter and no template feel.” },
+{ icon: Zap, title: "Set up in minutes", text: "No long forms. Only the details your supporters actually need to see." },
+{ icon: Smartphone, title: "Built for phones", text: "Everything works on mobile, so you can manage your page from anywhere." },
+{ icon: Wallet, title: "Naira-first", text: "Amounts are shown in Nigerian Naira, with suggested amounts that feel natural." },
+{ icon: ShieldCheck, title: "Secure payments", text: "Payments will be verified on the server to protect creators and supporters." },
+{ icon: Users, title: "Supporter messages", text: "Supporters can leave a short note, and creators can read their messages." },
+{ icon: Sparkles, title: "A page that looks premium", text: "A clean personal page you can share anywhere, with no clutter and no template feel." },
 ];
 
 const faqs = [
 {
-q: “Who can use doMeSmallThing?”,
-a: “Anyone who creates something or helps others: content creators, developers, writers, students, musicians, designers and small business owners.”,
+q: "Who can use doMeSmallThing?",
+a: "Anyone who creates something or helps others: content creators, developers, writers, students, musicians, designers and small business owners.",
 },
 {
-q: “Do I need to pay to create a page?”,
-a: “Creating your page is free. Any applicable platform fee will be clearly displayed before payment.”,
+q: "Do I need to pay to create a page?",
+a: "Creating your page is free. Any applicable platform fee will be clearly displayed before payment.",
 },
 {
-q: “How do I get paid?”,
-a: “Creator payments will be processed through supported payment providers after payment integration is completed.”,
+q: "How do I get paid?",
+a: "Creator payments will be processed through supported payment providers after payment integration is completed.",
 },
 {
-q: “Can supporters stay anonymous?”,
-a: “Yes. Supporters will be able to choose whether to show their name or give anonymously.”,
+q: "Can supporters stay anonymous?",
+a: "Yes. Supporters will be able to choose whether to show their name or give anonymously.",
 },
 {
-q: “What if I need help?”,
-a: “Visit the Help page or reach out through the contact details there.”,
+q: "What if I need help?",
+a: "Visit the Help page or reach out through the contact details there.",
 },
 ];
 
 export default function Landing() {
 return (
+<div className="min-h-dvh bg-ink text-paper">
+  <PublicHeader />
   {/* Hero */}
   <section className="mx-auto grid max-w-5xl gap-10 px-5 pb-16 pt-14 md:grid-cols-2 md:items-center md:pt-24">
     <div>
@@ -133,7 +135,6 @@ return (
       </div>
     </div>
   </section>
-  {/* Creator community - no fake creators */}
   <section className="border-t border-ink-border">
     <div className="mx-auto max-w-5xl px-5 py-16">
       <div className="text-center">

@@ -1,7 +1,6 @@
 import { Navigate, useLocation, useNavigate } from "react-router-dom";
-import { Info } from "lucide-react";
 import Logo from "../components/Logo.jsx";
-import { useAuth, TEMP_AUTH_MODE } from "../context/AuthContext.jsx";
+import { useAuth } from "../context/AuthContext.jsx";
 import { useToast } from "../context/ToastContext.jsx";
 
 function GoogleIcon() {
@@ -27,7 +26,7 @@ export default function SignIn() {
 
   function handleGoogleContinue() {
     signIn();
-    showToast("Signed in (temporary demo mode)");
+    showToast("Signed in");
     navigate(isOnboarded ? from || "/dashboard" : "/onboarding", { replace: true });
   }
 
@@ -60,16 +59,6 @@ export default function SignIn() {
           </p>
         </div>
 
-        {TEMP_AUTH_MODE && (
-          <div className="mt-8 flex gap-3 rounded-2xl border border-ink-border bg-ink-surface p-4 text-sm text-muted">
-            <Info size={18} className="mt-0.5 shrink-0 text-brand" />
-            <p>
-              <span className="font-semibold text-paper">Temporary demo sign-in.</span> Real Google sign-in
-              will be connected through Supabase in a later phase. Nothing is sent to Google or stored on a server
-              right now.
-            </p>
-          </div>
-        )}
       </main>
     </div>
   );
