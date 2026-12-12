@@ -1,9 +1,5 @@
 import { createContext, useContext, useEffect, useMemo, useState } from "react";
 
-// Temporary authentication. Google sign-in is NOT real yet.
-// This stays true until Supabase Google OAuth is connected in Phase 3.
-export const TEMP_AUTH_MODE = true;
-
 const STORAGE_KEY = "dmst-auth";
 
 const defaultProfile = {
@@ -79,7 +75,6 @@ export function AuthProvider({ children }) {
           },
         })),
 
-      resetDemo: () => setState(defaultState),
     }),
     [state]
   );
