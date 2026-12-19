@@ -51,7 +51,7 @@ export default function Help() {
           <Link to="/" className="font-semibold text-brand">
             Back to home
           </Link>{" "}
-          or email support@domesmallthing.app.
+          or email domesmallthing2026@gmail.com.
         </p>
       </main>
     </div>
