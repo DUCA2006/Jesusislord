@@ -105,6 +105,10 @@ export function AuthProvider({ children }) {
   }
 
   useEffect(() => {
+    if (!supabase) {
+      setLoading(false);
+      return;
+    }
 
     let mounted = true;
 
@@ -187,6 +191,11 @@ export function AuthProvider({ children }) {
   }, []);
 
   async function signIn() {
+    if (!supabase) {
+      throw new Error(
+        "Sign-in is unavailable because Supabase is not configured. Set VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY in the deployment settings."
+      );
+    }
 
     const { error } = await supabase.auth.signInWithOAuth({
 
