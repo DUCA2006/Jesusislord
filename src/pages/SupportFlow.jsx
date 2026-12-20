@@ -120,9 +120,8 @@ export default function SupportFlow() {
     setProcessing(true);
     
     try {
-      const { data, error } = await supabase.functions.invoke(
-        "initialize-support-payment",
-        {
+      const { data, error } = await supabase.functions.invoke("clever-api", {
+        
           body: {
             creator_id: creator.id,
             amount_naira: effectiveAmount,
