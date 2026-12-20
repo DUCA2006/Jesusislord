@@ -1,11 +1,12 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, Navigate, useParams, useSearchParams } from "react-router-dom";
 import { ArrowRight, ShieldCheck } from "lucide-react";
 import PublicHeader from "../components/PublicHeader.jsx";
 import PageHeader from "../components/PageHeader.jsx";
 import { useToast } from "../context/ToastContext.jsx";
-import { creators, suggestedAmounts } from "../data/creators.js";
+import { suggestedAmounts } from "../data/creators.js";
 import { formatNaira } from "../utils/format.js";
+import { supabase } from "../lib/supabase.js";
 
 const PLATFORM_FEE_RATE = 0.05;
 
@@ -13,42 +14,148 @@ export default function SupportFlow() {
   const { username } = useParams();
   const [searchParams] = useSearchParams();
   const { showToast } = useToast();
-
-  const creator = creators.find(
-    (item) => item.username.toLowerCase() === (username || "").toLowerCase()
-  );
-
+  
+  const [creator, setCreator] = useState(null);
+  const [loadingCreator, setLoadingCreator] = useState(true);
+  const [processing, setProcessing] = useState(false);
+  
+  useEffect(() => {
+    let active = true;
+    
+    async function fetchCreator() {
+      setLoadingCreator(true);
+      
+      const { data, error } = await supabase
+        .from("creators")
+        .select("id, display_name, username, category")
+        .eq("username", username.toLowerCase())
+        .eq("onboarded", true)
+        .maybeSingle();
+      
+      if (!active) return;
+      
+      if (error) {
+        console.error("Creator loading failed:", error);
+        showToast("Could not load creator");
+        setLoadingCreator(false);
+        return;
+      }
+      
+      if (!data) {
+        setCreator(null);
+        setLoadingCreator(false);
+        return;
+      }
+      
+      setCreator({
+        id: data.id,
+        displayName: data.display_name || "Creator",
+        username: data.username,
+        category: data.category || "",
+      });
+      
+      setLoadingCreator(false);
+    }
+    
+    if (username) {
+      fetchCreator();
+    }
+    
+    return () => {
+      active = false;
+    };
+  }, [username]);
+  
   // Read an amount passed from the profile page, e.g. ?amount=2500
   const requested = Number(searchParams.get("amount")) || 0;
   const isPreset = suggestedAmounts.includes(requested);
-
-  const [amount, setAmount] = useState(isPreset ? requested : suggestedAmounts[1]);
+  
+  const [amount, setAmount] = useState(
+    isPreset ? requested : suggestedAmounts[1]
+  );
+  
   const [customAmount, setCustomAmount] = useState(
     requested && !isPreset ? String(requested) : ""
   );
+  
   const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
   const [anonymous, setAnonymous] = useState(false);
-
+  
+  if (loadingCreator) {
+    return (
+      <div className="min-h-dvh bg-ink text-paper">
+        <PublicHeader />
+        <main className="mx-auto max-w-xl px-5 py-10">
+          <p className="text-sm text-muted">Loading creator...</p>
+        </main>
+      </div>
+    );
+  }
+  
   if (!creator) {
     return <Navigate to="/discover" replace />;
   }
-
+  
   const parsedCustom = parseInt(customAmount.replace(/[^0-9]/g, ""), 10);
   const effectiveAmount = customAmount.trim() ? parsedCustom || 0 : amount;
   const fee = Math.round(effectiveAmount * PLATFORM_FEE_RATE);
   const creatorReceives = effectiveAmount - fee;
-  const valid = effectiveAmount >= 100;
-
-  function handleSubmit(event) {
+  const valid = Number.isSafeInteger(effectiveAmount) && effectiveAmount >= 100;
+  
+  async function handleSubmit(event) {
     event.preventDefault();
+    
     if (!valid) {
       showToast("Minimum support is ₦100");
       return;
     }
-    showToast("Payments are not available yet");
+    
+    if (!email.trim()) {
+      showToast("Enter your email address");
+      return;
+    }
+    
+    setProcessing(true);
+    
+    try {
+      const { data, error } = await supabase.functions.invoke(
+        "initialize-support-payment",
+        {
+          body: {
+            creator_id: creator.id,
+            amount_naira: effectiveAmount,
+            email: email.trim(),
+            supporter_name: anonymous ? null : name.trim() || null,
+            message: message.trim() || null,
+            is_anonymous: anonymous,
+          },
+        }
+      );
+      
+      if (error) {
+        console.error("Payment initialization failed:", error);
+        showToast("Could not initialize payment. Please try again.");
+        setProcessing(false);
+        return;
+      }
+      
+      if (!data?.success || !data?.authorization_url) {
+        showToast(data?.error || "Payment initialization failed");
+        setProcessing(false);
+        return;
+      }
+      
+      window.location.assign(data.authorization_url);
+      
+    } catch (error) {
+      console.error("Payment error:", error);
+      showToast("Something went wrong. Please try again.");
+      setProcessing(false);
+    }
   }
-
+  
   return (
     <div className="min-h-dvh bg-ink text-paper">
       <PublicHeader />
@@ -87,6 +194,21 @@ export default function SupportFlow() {
               placeholder="Or enter a custom amount (₦)"
               aria-label="Custom amount in naira"
               className="input-field mt-3"
+            />
+          </div>
+
+          <div>
+            <label htmlFor="supporterEmail" className="mb-1.5 block text-sm font-semibold">
+              Your email address
+            </label>
+            <input
+              id="supporterEmail"
+              type="email"
+              value={email}
+              onChange={(event) => setEmail(event.target.value)}
+              placeholder="you@example.com"
+              required
+              className="input-field"
             />
           </div>
 
@@ -146,13 +268,18 @@ export default function SupportFlow() {
             </div>
           )}
 
-          <button type="submit" disabled={!valid} className="btn-primary w-full">
-            Continue
-            <ArrowRight size={18} />
+          <button
+            type="submit"
+            disabled={!valid || !email.trim() || processing}
+            className="btn-primary w-full disabled:cursor-not-allowed disabled:opacity-50"
+          >
+            {processing ? "Preparing payment..." : "Continue"}
+            {!processing && <ArrowRight size={18} />}
           </button>
+
           <p className="flex items-start gap-2 text-xs leading-relaxed text-muted">
             <ShieldCheck size={14} className="mt-0.5 shrink-0 text-brand" />
-            Payments are not available yet. No money is taken. See the{" "}
+            Secure payment powered by Paystack. No payment is taken until you complete checkout. See the{" "}
             <Link to="/terms" className="font-semibold text-brand">
               Terms
             </Link>{" "}
