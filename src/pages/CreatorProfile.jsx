@@ -94,6 +94,8 @@ export default function CreatorProfile() {
 
       setCreator({
 
+        id: data.id,
+
         displayName: data.display_name || "Creator",
 
         username: data.username,
