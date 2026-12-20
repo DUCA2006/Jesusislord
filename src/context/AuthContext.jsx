@@ -10,23 +10,23 @@ useMemo,
 
 useState,
 
-} from “react”;
+} from "react";
 
-import { supabase } from “../lib/supabase.js”;
+import { supabase } from "../lib/supabase.js";
 
 const AuthContext = createContext(null);
 
 const defaultProfile = {
 
-displayName: “”,
+displayName: "",
 
-username: “”,
+username: "",
 
-bio: “”,
+bio: "",
 
-category: “”,
+category: "",
 
-avatar: “”,
+avatar: "",
 
 socials: {
 
@@ -136,7 +136,7 @@ return () => {
 async function signIn() {
 if (!supabase) {
 throw new Error(
-“Sign-in is unavailable because Supabase is not configured. Set VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY in the deployment settings.”
+"Sign-in is unavailable because Supabase is not configured. Set VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY in the deployment settings."
 );
 }
 
