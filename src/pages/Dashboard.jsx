@@ -1,5 +1,5 @@
-import { useEffect, useState } from “react”;
-import { Link, Navigate } from “react-router-dom”;
+import { useEffect, useState } from "react";
+import { Link, Navigate } from "react-router-dom";
 import {
 Copy,
 Eye,
@@ -13,14 +13,14 @@ X,
 Clock,
 CheckCircle,
 AlertCircle,
-} from “lucide-react”;
+} from "lucide-react";
 
-import AppLayout from “../components/AppLayout.jsx”;
-import { useAuth } from “../context/AuthContext.jsx”;
-import { useToast } from “../context/ToastContext.jsx”;
-import EmptyState from “../components/EmptyState.jsx”;
-import { formatNaira } from “../utils/format.js”;
-import { supabase } from “../lib/supabase.js”;
+import AppLayout from "../components/AppLayout.jsx";
+import { useAuth } from "../context/AuthContext.jsx";
+import { useToast } from "../context/ToastContext.jsx";
+import EmptyState from "../components/EmptyState.jsx";
+import { formatNaira } from "../utils/format.js";
+import { supabase } from "../lib/supabase.js";
 
 export default function Dashboard() {
 const { profile, isOnboarded } = useAuth();
@@ -36,11 +36,11 @@ const [loading, setLoading] = useState(true);
 const [showWithdraw, setShowWithdraw] = useState(false);
 const [submitting, setSubmitting] = useState(false);
 
-const [amount, setAmount] = useState(””);
-const [bankName, setBankName] = useState(””);
-const [bankCode, setBankCode] = useState(””);
-const [accountName, setAccountName] = useState(””);
-const [accountNumber, setAccountNumber] = useState(””);
+const [amount, setAmount] = useState("");
+const [bankName, setBankName] = useState("");
+const [bankCode, setBankCode] = useState("");
+const [accountName, setAccountName] = useState("");
+const [accountNumber, setAccountNumber] = useState("");
 
 useEffect(() => {
 if (profile?.id) {
@@ -104,26 +104,26 @@ try {
 }
 
 if (!isOnboarded) {
-return ;
+return <Navigate to="/onboarding" replace />;
 }
 
-const shareLink = ${window.location.host}/${profile.username};
+const shareLink = `${window.location.host}/${profile.username}`;
 
-const initials = (profile.displayName || “”)
-.split(” “)
+const initials = (profile.displayName || "")
+.split(" ")
 .filter(Boolean)
 .slice(0, 2)
 .map((word) => word[0].toUpperCase())
-.join(””);
+.join("");
 
 async function handleCopy() {
 try {
 await navigator.clipboard.writeText(
-${window.location.origin}/${profile.username}
+`${window.location.origin}/${profile.username}`
 );
-showToast(“Link copied”);
+showToast("Link copied");
 } catch {
-showToast(“Long-press the link to copy it”);
+showToast("Long-press the link to copy it");
 }
 }
 
@@ -179,28 +179,28 @@ try {
 
 const stats = [
 {
-label: “Total received”,
+label: "Total received",
 value: formatNaira(totalReceived / 100),
 icon: Wallet,
 },
 {
-label: “Supporters”,
+label: "Supporters",
 value: supporters,
 icon: Users,
 },
 {
-label: “Profile views”,
+label: "Profile views",
 value: 0,
 icon: Eye,
 },
 ];
 
 function withdrawalStatus(status) {
-if (status === “successful”) {
+if (status === "successful") {
 return {
-label: “Successful”,
+label: "Successful",
 icon: CheckCircle,
-style: “text-green-400”,
+style: "text-green-400",
 };
 }
 
@@ -220,8 +220,12 @@ return {
 }
 
 return (
-Welcome back
-{profile.displayName}
+<AppLayout>
+  <header className="flex items-center justify-between gap-4">
+    <div>
+      <p className="text-sm text-muted">Welcome back</p>
+      <h1 className="text-2xl font-bold">{profile.displayName}</h1>
+    </div>
     {profile.avatar ? (
       <img
         src={profile.avatar}
@@ -523,6 +527,5 @@ Welcome back
     </div>
   )}
 </AppLayout>
-
 );
 }
