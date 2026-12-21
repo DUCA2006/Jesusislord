@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import {
 ArrowRight,
@@ -11,6 +12,7 @@ Zap,
 } from "lucide-react";
 import PublicHeader from "../components/PublicHeader.jsx";
 import Logo from "../components/Logo.jsx";
+import { supabase } from "../lib/supabase.js";
 
 const steps = [
 {
@@ -60,12 +62,45 @@ a: "Visit the Help page or reach out through the contact details there.",
 ];
 
 export default function Landing() {
+const [creatorCount, setCreatorCount] = useState(null);
+
+useEffect(() => {
+let active = true;
+
+async function loadCreatorCount() {
+  const { count, error } = await supabase
+    .from("creators")
+    .select("id", { count: "exact", head: true })
+    .eq("onboarded", true);
+  if (!active) return;
+  if (error) {
+    console.error("Creator count error:", error);
+    return;
+  }
+  setCreatorCount(count ?? 0);
+}
+loadCreatorCount();
+return () => {
+  active = false;
+};
+
+}, []);
+
 return (
-<div className="min-h-dvh bg-ink text-paper">
+<div>
   <PublicHeader />
   {/* Hero */}
   <section className="mx-auto grid max-w-5xl gap-10 px-5 pb-16 pt-14 md:grid-cols-2 md:items-center md:pt-24">
     <div>
+      <div className="mb-3 inline-flex items-center gap-2 rounded-pill border border-brand/30 bg-brand-soft px-3 py-1.5 text-xs font-semibold text-brand">
+        <Heart size={14} />
+        {creatorCount === null
+          ? "Growing creator community"
+          : creatorCount === 0
+            ? "Be among our first creators"
+            : `Loved by ${creatorCount.toLocaleString()} ${creatorCount === 1 ? "creator" : "creators"}`}
+      </div>
+      <br />
       <span className="inline-flex items-center gap-2 rounded-pill border border-ink-border bg-ink-surface px-3 py-1.5 text-xs font-medium text-muted">
         <Heart size={14} className="text-brand" />
         Made for Nigerian creators
@@ -135,6 +170,7 @@ return (
       </div>
     </div>
   </section>
+  {/* Creator community */}
   <section className="border-t border-ink-border">
     <div className="mx-auto max-w-5xl px-5 py-16">
       <div className="text-center">
@@ -149,11 +185,13 @@ return (
         <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-brand-soft text-brand">
           <Users size={25} />
         </div>
-        <h3 className="mt-5 text-lg font-semibold">
-          Be among the first
+        <h3 className="mt-5 text-2xl font-bold">
+          {creatorCount === null
+            ? "Growing together"
+            : `${creatorCount.toLocaleString()} ${creatorCount === 1 ? "creator" : "creators"} and counting`}
         </h3>
         <p className="mx-auto mt-2 max-w-sm text-sm leading-relaxed text-muted">
-          We're preparing a space where creators can share their work and receive support. Create your page and be part of the community.
+          Every creator has something worth sharing. Join the community, create your page and let people support what you do.
         </p>
         <Link to="/signin" className="btn-primary mt-6">
           Create your page
@@ -247,6 +285,5 @@ return (
     </p>
   </footer>
 </div>
-
 );
 }
