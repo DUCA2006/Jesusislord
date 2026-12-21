@@ -1,16 +1,24 @@
-import { Link } from “react-router-dom”;
-import Logo from “./Logo.jsx”;
-import { useAuth } from “../context/AuthContext.jsx”;
+import { Link } from“ react - router - dom”;
+import Logo from“. / Logo.jsx”;
+import { useAuth } from“.. / context / AuthContext.jsx”;
 
 export default function PublicHeader() {
-const { signedIn, isOnboarded, loading } = useAuth();
-
-return (
-    <Logo />
-    <nav className="flex items-center gap-2 sm:gap-4">
+  const { signedIn, isOnboarded, loading } = useAuth();
+  
+  return (
+    <header
+style={{
+backgroundColor: “#064E3B”,
+borderBottom: “1px solid rgba(255,255,255,0.15)”,
+width: “100%”,
+position: “relative”,
+zIndex: 50,
+}}
+>
+    <nav className="flex items-center gap-3">
       <Link
         to="/discover"
-        className="rounded-full border border-white/10 bg-white/[0.04] px-4 py-2 text-sm font-medium text-[#D6DED9] transition hover:border-emerald-500/30 hover:bg-emerald-500/10 hover:text-white"
+        className="rounded-full border border-white/20 px-5 py-2 text-sm font-medium text-white transition hover:bg-white/10"
       >
         Discover
       </Link>
@@ -18,14 +26,14 @@ return (
         (signedIn ? (
           <Link
             to={isOnboarded ? "/dashboard" : "/onboarding"}
-            className="btn-primary !rounded-full !px-5 !py-2.5 text-sm shadow-lg shadow-emerald-950/20"
+            className="rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-[#064E3B] transition hover:bg-[#FAFAF7]"
           >
             {isOnboarded ? "Dashboard" : "Complete your page"}
           </Link>
         ) : (
           <Link
             to="/signin"
-            className="btn-primary !rounded-full !px-5 !py-2.5 text-sm shadow-lg shadow-emerald-950/20"
+            className="rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-[#064E3B] transition hover:bg-[#FAFAF7]"
           >
             Sign in
           </Link>
@@ -33,6 +41,6 @@ return (
     </nav>
   </div>
 </header>
-
-);
+    
+  );
 }
