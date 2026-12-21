@@ -1,12 +1,12 @@
-import { useEffect, useState } from "react";
-import { Link, Navigate, useParams, useSearchParams } from "react-router-dom";
-import { ArrowRight, ShieldCheck, Sparkles } from "lucide-react";
-import PublicHeader from "../components/PublicHeader.jsx";
-import PageHeader from "../components/PageHeader.jsx";
-import { useToast } from "../context/ToastContext.jsx";
-import { suggestedAmounts } from "../data/creators.js";
-import { formatNaira } from "../utils/format.js";
-import { supabase } from "../lib/supabase.js";
+import { useEffect, useState } from “react”;
+import { Link, Navigate, useParams, useSearchParams } from “react-router-dom”;
+import { ArrowRight, ShieldCheck, Sparkles } from “lucide-react”;
+import PublicHeader from “../components/PublicHeader.jsx”;
+import PageHeader from “../components/PageHeader.jsx”;
+import { useToast } from “../context/ToastContext.jsx”;
+import { suggestedAmounts } from “../data/creators.js”;
+import { formatNaira } from “../utils/format.js”;
+import { supabase } from “../lib/supabase.js”;
 
 const PLATFORM_FEE_RATE = 0.05;
 
@@ -66,7 +66,7 @@ return () => {
 }, [username]);
 
 // Read an amount passed from the profile page, e.g. ?amount=2500
-const requested = Number(searchParams.get("amount")) || 0;
+const requested = Number(searchParams.get(“amount”)) || 0;
 const isPreset = suggestedAmounts.includes(requested);
 
 const [amount, setAmount] = useState(
@@ -74,12 +74,12 @@ isPreset ? requested : suggestedAmounts[1]
 );
 
 const [customAmount, setCustomAmount] = useState(
-requested && !isPreset ? String(requested) : ""
+requested && !isPreset ? String(requested) : “”
 );
 
-const [name, setName] = useState("");
-const [email, setEmail] = useState("");
-const [message, setMessage] = useState("");
+const [name, setName] = useState(””);
+const [email, setEmail] = useState(””);
+const [message, setMessage] = useState(””);
 const [anonymous, setAnonymous] = useState(false);
 
 if (loadingCreator) {
@@ -125,14 +125,16 @@ return (
         Small Support. Big Impact.
       </p>
     </main>
+  </div>
 );
+
 }
 
 if (!creator) {
-return <Navigate to="/discover" replace />;
+return ;
 }
 
-const parsedCustom = parseInt(customAmount.replace(/[^0-9]/g, ""), 10);
+const parsedCustom = parseInt(customAmount.replace(/[^0-9]/g, “”), 10);
 const effectiveAmount = customAmount.trim() ? parsedCustom || 0 : amount;
 const fee = Math.round(effectiveAmount * PLATFORM_FEE_RATE);
 const creatorReceives = effectiveAmount - fee;
@@ -188,41 +190,32 @@ try {
 }
 
 return (
-<div>
-  <PublicHeader />
-  <main className="mx-auto max-w-xl px-5 py-10">
-    <PageHeader
-      title={`Support ${creator.displayName}`}
-      subtitle={`@${creator.username} · ${creator.category}`}
-    />
-    <form onSubmit={handleSubmit} className="space-y-6">
-      <div>
-        <p className="mb-3 text-sm font-semibold">Choose an amount</p>
-        <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-          {suggestedAmounts.map((option) => (
-            <button
-              key={option}
-              type="button"
-              onClick={() => {
-                setAmount(option);
-                setCustomAmount("");
-              }}
-              className={`rounded-2xl border py-3 text-sm font-semibold transition ${!customAmount.trim() && amount === option ? "border-brand bg-brand-soft text-brand" : "border-ink-border bg-ink text-paper hover:border-brand"}`}
-            >
-              {formatNaira(option)}
-            </button>
-          ))}
-        </div>
-        <input
-          type="text"
-          inputMode="numeric"
-          value={customAmount}
-          onChange={(event) => setCustomAmount(event.target.value)}
-          placeholder="Or enter a custom amount (₦)"
-          aria-label="Custom amount in naira"
-          className="input-field mt-3"
-        />
-      </div>
+<PageHeader
+title={Support ${creator.displayName}}
+subtitle={@${creator.username} · ${creator.category}}
+/>
+Choose an amount
+{suggestedAmounts.map((option) => (
+<button
+key={option}
+type=“button”
+onClick={() => {
+setAmount(option);
+setCustomAmount(””);
+}}
+className={rounded-2xl border py-3 text-sm font-semibold transition ${ !customAmount.trim() && amount === option ? "border-brand bg-brand-soft text-brand" : "border-ink-border bg-ink text-paper hover:border-brand" }}
+>
+{formatNaira(option)}
+))}
+<input
+type=“text”
+inputMode=“numeric”
+value={customAmount}
+onChange={(event) => setCustomAmount(event.target.value)}
+placeholder=“Or enter a custom amount (₦)”
+aria-label=“Custom amount in naira”
+className=“input-field mt-3”
+/>
       <div>
         <label htmlFor="supporterEmail" className="mb-1.5 block text-sm font-semibold">
           Your email address
@@ -309,5 +302,6 @@ return (
     </form>
   </main>
 </div>
+
 );
 }
