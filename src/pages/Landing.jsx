@@ -14,6 +14,9 @@ import PublicHeader from "../components/PublicHeader.jsx";
 import Logo from "../components/Logo.jsx";
 import { supabase } from "../lib/supabase.js";
 
+const PRIMARY_BTN =
+  "bg-[#2BE57F] text-[#04150C] shadow-[0_0_20px_-4px_rgba(43,229,127,0.45)] transition hover:bg-[#4BEF92]";
+
 const steps = [
   {
     title: "Create your page",
@@ -92,7 +95,7 @@ export default function Landing() {
       <main className="mx-auto max-w-5xl space-y-16 px-4 pb-16 pt-8">
         {/* Hero */}
         <section className="space-y-5">
-          <span className="inline-flex items-center rounded-full border border-brand/40 bg-brand-soft px-3 py-1 text-xs font-medium text-brand">
+          <span className="inline-flex items-center rounded-full border border-[#2BE57F]/40 bg-[#2BE57F]/10 px-3 py-1 text-xs font-medium text-[#2BE57F]">
             Built for Nigerian creators
           </span>
           <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">
@@ -104,7 +107,7 @@ export default function Landing() {
           <div className="flex flex-wrap items-center gap-3 pt-1">
             <Link
               to="/discover"
-              className="inline-flex items-center justify-center rounded-full border border-ink-border bg-ink px-5 py-3 text-sm font-medium transition hover:border-brand/50"
+              className="inline-flex items-center justify-center rounded-full border border-ink-border bg-ink px-5 py-3 text-sm font-medium transition hover:border-[#2BE57F]/50"
             >
               Discover creators
             </Link>
@@ -136,7 +139,7 @@ export default function Landing() {
                   onClick={() => setSelectedAmount(amount.value)}
                   className={`rounded-2xl border py-3 text-center text-sm font-semibold transition ${
                     isSelected
-                      ? "border-brand bg-brand-soft text-brand"
+                      ? "border-[#2BE57F] bg-[#2BE57F]/15 text-[#2BE57F]"
                       : "border-ink-border bg-ink"
                   }`}
                 >
@@ -148,7 +151,7 @@ export default function Landing() {
 
           <Link
             to={`/discover?amount=${selectedAmount ?? ""}`}
-            className="mt-4 flex w-full items-center justify-center gap-2 rounded-2xl bg-brand py-3.5 text-sm font-semibold text-ink transition hover:opacity-90"
+            className={`mt-4 flex w-full items-center justify-center gap-2 rounded-2xl py-3.5 text-sm font-semibold ${PRIMARY_BTN}`}
           >
             <Heart className="h-4 w-4" />
             Support a creator
@@ -169,7 +172,7 @@ export default function Landing() {
                 key={step.title}
                 className="rounded-2xl border border-ink-border bg-ink p-5"
               >
-                <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-brand-soft text-xs font-bold text-brand">
+                <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#2BE57F]/15 text-xs font-bold text-[#2BE57F]">
                   {index + 1}
                 </span>
                 <h3 className="mt-3 text-base font-semibold">{step.title}</h3>
@@ -180,10 +183,10 @@ export default function Landing() {
         </section>
 
         {/* Creator community */}
-        <section className="rounded-3xl border border-brand/30 bg-brand-soft p-6 sm:p-8">
+        <section className="rounded-3xl border border-[#2BE57F]/30 bg-[#2BE57F]/10 p-6 sm:p-8">
           <h2 className="text-2xl font-semibold">Our creator community</h2>
           <p className="mt-1 text-sm opacity-80">A space for people doing meaningful things.</p>
-          <p className="mt-4 text-3xl font-bold text-brand">
+          <p className="mt-4 text-3xl font-bold text-[#2BE57F]">
             {creatorCount === null
               ? "Growing together"
               : `${creatorCount.toLocaleString()} ${creatorCount === 1 ? "creator" : "creators"} and counting`}
@@ -193,7 +196,7 @@ export default function Landing() {
           </p>
           <Link
             to="/signup"
-            className="mt-5 inline-flex items-center gap-2 rounded-full bg-brand px-5 py-2.5 text-sm font-semibold text-ink transition hover:opacity-90"
+            className={`mt-5 inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold ${PRIMARY_BTN}`}
           >
             Create your page <ArrowRight className="h-4 w-4" />
           </Link>
@@ -211,7 +214,7 @@ export default function Landing() {
                 key={title}
                 className="rounded-2xl border border-ink-border bg-ink p-5"
               >
-                <Icon className="h-5 w-5 text-brand" />
+                <Icon className="h-5 w-5 text-[#2BE57F]" />
                 <h3 className="mt-3 text-base font-semibold">{title}</h3>
                 <p className="mt-1.5 text-sm leading-relaxed opacity-75">{text}</p>
               </div>
@@ -238,7 +241,7 @@ export default function Landing() {
               >
                 <summary className="flex cursor-pointer list-none items-center justify-between text-sm font-semibold">
                   <span>{faq.q}</span>
-                  <span className="ml-4 text-brand transition group-open:rotate-45">+</span>
+                  <span className="ml-4 text-[#2BE57F] transition group-open:rotate-45">+</span>
                 </summary>
                 <p className="mt-2.5 text-sm leading-relaxed opacity-75">{faq.a}</p>
               </details>
@@ -254,7 +257,7 @@ export default function Landing() {
           <p className="mt-2 text-sm opacity-75">Create your page in about two minutes.</p>
           <Link
             to="/signup"
-            className="mt-5 inline-flex items-center justify-center rounded-full bg-brand px-6 py-3 text-sm font-semibold text-ink transition hover:opacity-90"
+            className={`mt-5 inline-flex items-center justify-center rounded-full px-6 py-3 text-sm font-semibold ${PRIMARY_BTN}`}
           >
             Get started
           </Link>
