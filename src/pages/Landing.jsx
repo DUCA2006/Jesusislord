@@ -13,7 +13,6 @@ import {
 import PublicHeader from "../components/PublicHeader.jsx";
 import Logo from "../components/Logo.jsx";
 import { supabase } from "../lib/supabase.js";
-
 const steps = [
   {
     title: "Create your page",
@@ -28,7 +27,6 @@ const steps = [
     text: "Supporters choose an amount in naira, add a note if they like, and pay securely.",
   },
 ];
-
 const features = [
   { icon: Zap, title: "Set up in minutes", text: "No long forms. Only the details your supporters actually need to see." },
   { icon: Smartphone, title: "Built for phones", text: "Everything works on mobile, so you can manage your page from anywhere." },
@@ -37,7 +35,6 @@ const features = [
   { icon: Users, title: "Supporter messages", text: "Supporters can leave a short note, and creators can read their messages." },
   { icon: Sparkles, title: "A page that looks premium", text: "A clean personal page you can share anywhere, with no clutter and no template feel." },
 ];
-
 const faqs = [
   {
     q: "Who can use doMeSmallThing?",
@@ -60,13 +57,10 @@ const faqs = [
     a: "Visit the Help page or reach out through the contact details there.",
   },
 ];
-
 export default function Landing() {
   const [creatorCount, setCreatorCount] = useState(null);
-
   useEffect(() => {
     let active = true;
-
     async function loadCreatorCount() {
       const { count, error } = await supabase
         .from("creators")
@@ -84,7 +78,6 @@ export default function Landing() {
       active = false;
     };
   }, []);
-
   return (
     <div>
       <PublicHeader />
@@ -140,13 +133,12 @@ export default function Landing() {
               { label: "₦1,000", value: 1000 },
               { label: "₦2,500", value: 2500 },
             ].map((amount) => (
-              <Link
+              <div
                 key={amount.value}
-                to={`/support?amount=${amount.value}`}
-                className="rounded-2xl border border-ink-border bg-ink py-3 text-center text-sm font-semibold transition hover:border-brand/50 hover:text-brand"
+                className="rounded-2xl border border-ink-border bg-ink py-3 text-center text-sm font-semibold"
               >
                 {amount.label}
-              </Link>
+              </div>
             ))}
           </div>
           <Link
@@ -157,7 +149,6 @@ export default function Landing() {
           </Link>
         </div>
       </section>
-
       {/* How it works */}
       <section id="how" className="border-t border-ink-border">
         <div className="mx-auto max-w-5xl px-5 py-16">
@@ -178,7 +169,6 @@ export default function Landing() {
           </div>
         </div>
       </section>
-
       {/* Creator community */}
       <section className="border-t border-ink-border">
         <div className="mx-auto max-w-5xl px-5 py-16">
@@ -209,7 +199,6 @@ export default function Landing() {
           </div>
         </div>
       </section>
-
       {/* Features */}
       <section id="features" className="border-t border-ink-border">
         <div className="mx-auto max-w-5xl px-5 py-16">
@@ -230,7 +219,6 @@ export default function Landing() {
           </div>
         </div>
       </section>
-
       {/* Why */}
       <section className="border-t border-ink-border">
         <div className="mx-auto max-w-3xl px-5 py-16 text-center">
@@ -242,7 +230,6 @@ export default function Landing() {
           </p>
         </div>
       </section>
-
       {/* FAQ */}
       <section id="faq" className="border-t border-ink-border">
         <div className="mx-auto max-w-3xl px-5 py-16">
@@ -264,7 +251,6 @@ export default function Landing() {
           </div>
         </div>
       </section>
-
       {/* Final call to action */}
       <section className="border-t border-ink-border">
         <div className="mx-auto max-w-3xl px-5 py-16 text-center">
@@ -280,7 +266,6 @@ export default function Landing() {
           </Link>
         </div>
       </section>
-
       {/* Footer */}
       <footer className="border-t border-ink-border">
         <div className="mx-auto flex max-w-5xl flex-col gap-6 px-5 py-10 md:flex-row md:items-center md:justify-between">
