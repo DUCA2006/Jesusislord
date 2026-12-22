@@ -59,6 +59,7 @@ const faqs = [
 ];
 export default function Landing() {
   const [creatorCount, setCreatorCount] = useState(null);
+  const [selectedAmount, setSelectedAmount] = useState(null);
   useEffect(() => {
     let active = true;
     async function loadCreatorCount() {
@@ -132,14 +133,23 @@ export default function Landing() {
               { label: "₦500", value: 500 },
               { label: "₦1,000", value: 1000 },
               { label: "₦2,500", value: 2500 },
-            ].map((amount) => (
-              <div
-                key={amount.value}
-                className="rounded-2xl border border-ink-border bg-ink py-3 text-center text-sm font-semibold"
-              >
-                {amount.label}
-              </div>
-            ))}
+            ].map((amount) => {
+              const isSelected = selectedAmount === amount.value;
+              return (
+                <button
+                  key={amount.value}
+                  type="button"
+                  onClick={() => setSelectedAmount(amount.value)}
+                  className={`rounded-2xl border py-3 text-center text-sm font-semibold transition ${
+                    isSelected
+                      ? "border-brand bg-brand-soft text-brand"
+                      : "border-ink-border bg-ink"
+                  }`}
+                >
+                  {amount.label}
+                </button>
+              );
+            })}
           </div>
           <Link
             to="/discover"
