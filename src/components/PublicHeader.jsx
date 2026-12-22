@@ -9,7 +9,7 @@ export default function PublicHeader() {
   const dashboardLabel = isOnboarded ? "Dashboard" : "Complete your page";
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-emerald-100 bg-white/90 backdrop-blur supports-[backdrop-filter]:bg-white/75">
+    <header className="sticky top-0 z-50 w-full border-b border-white/[0.06] bg-[#0B0F0D]/85 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
         <Link to="/" className="flex items-center gap-2" aria-label="Home">
           <Logo />
@@ -18,7 +18,7 @@ export default function PublicHeader() {
         <nav className="flex items-center gap-2 sm:gap-3">
           <Link
             to="/discover"
-            className="rounded-full px-4 py-2 text-sm font-medium text-[#064E3B] transition hover:bg-emerald-50"
+            className="rounded-full border border-white/10 px-4 py-2 text-sm font-medium text-zinc-300 transition hover:border-white/20 hover:bg-white/5 hover:text-white"
           >
             Discover
           </Link>
@@ -27,14 +27,14 @@ export default function PublicHeader() {
             (signedIn ? (
               <Link
                 to={dashboardTo}
-                className="rounded-full bg-[#064E3B] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#053F30]"
+                className="rounded-full bg-[#2BE57F] px-5 py-2.5 text-sm font-semibold text-[#04150C] shadow-[0_0_20px_-4px_rgba(43,229,127,0.45)] transition hover:bg-[#4BEF92]"
               >
                 {dashboardLabel}
               </Link>
             ) : (
               <Link
                 to="/signin"
-                className="rounded-full bg-[#064E3B] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#053F30]"
+                className="rounded-full bg-[#2BE57F] px-5 py-2.5 text-sm font-semibold text-[#04150C] shadow-[0_0_20px_-4px_rgba(43,229,127,0.45)] transition hover:bg-[#4BEF92]"
               >
                 Sign in
               </Link>
