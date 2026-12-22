@@ -195,7 +195,7 @@ export default function Landing() {
             Every creator has something worth sharing. Join the community, create your page and let people support what you do.
           </p>
           <Link
-            to="/signup"
+            to="/signin"
             className={`mt-5 inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold ${PRIMARY_BTN}`}
           >
             Create your page <ArrowRight className="h-4 w-4" />
