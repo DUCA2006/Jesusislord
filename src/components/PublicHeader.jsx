@@ -16,13 +16,6 @@ export default function PublicHeader() {
         </Link>
 
         <nav className="flex items-center gap-2 sm:gap-3">
-          <Link
-            to="/discover"
-            className="rounded-full border border-white/10 px-4 py-2 text-sm font-medium text-zinc-300 transition hover:border-white/20 hover:bg-white/5 hover:text-white"
-          >
-            Discover
-          </Link>
-
           {!loading &&
             (signedIn ? (
               <Link
