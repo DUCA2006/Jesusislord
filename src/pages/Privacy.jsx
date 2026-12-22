@@ -15,11 +15,11 @@ const sections = [
   },
   {
     title: "Your choices",
-    body: "You can edit your profile at any time from your dashboard, and you can ask us to delete your account by emailing support@domesmallthing.app. Supporters can choose to give anonymously on every payment.",
+    body: "You can edit your profile at any time from your dashboard, and you can ask us to delete your account by emailing domesmallthing2026@gmail.com. Supporters can choose to give anonymously on every payment.",
   },
   {
     title: "Contact",
-    body: "Questions about this policy? Email support@domesmallthing.app and we aim to reply within one business day.",
+    body: "Questions about this policy? Email domesmallthing2026@gmail.com and we aim to reply within one business day.",
   },
 ];
 
