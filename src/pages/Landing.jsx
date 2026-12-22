@@ -103,12 +103,6 @@ export default function Landing() {
           </p>
           <div className="flex flex-wrap items-center gap-3 pt-1">
             <Link
-              to="/signup"
-              className="inline-flex items-center justify-center rounded-full bg-brand px-5 py-3 text-sm font-semibold text-ink transition hover:opacity-90"
-            >
-              Get started
-            </Link>
-            <Link
               to="/discover"
               className="inline-flex items-center justify-center rounded-full border border-ink-border bg-ink px-5 py-3 text-sm font-medium transition hover:border-brand/50"
             >
