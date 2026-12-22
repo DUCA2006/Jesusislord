@@ -63,69 +63,72 @@ const faqs = [
 
 export default function Landing() {
   const [creatorCount, setCreatorCount] = useState(null);
-  const [selectedAmount, setSelectedAmount] = useState(null);
+  const [selectedAmount, setSelectedAmount] = useState(1000);
 
   useEffect(() => {
     let active = true;
-
     async function loadCreatorCount() {
       const { count, error } = await supabase
         .from("creators")
         .select("id", { count: "exact", head: true })
         .eq("onboarded", true);
-
       if (!active) return;
-
       if (error) {
         console.error("Creator count error:", error);
         return;
       }
-
       setCreatorCount(count ?? 0);
     }
-
     loadCreatorCount();
-
     return () => {
       active = false;
     };
   }, []);
 
   return (
-    <div className="min-h-screen bg-ink">
+    <div className="min-h-screen bg-ink text-white">
       <PublicHeader />
 
-      {/* Hero */}
-      <section className="mx-auto max-w-6xl px-4 py-16">
-        <p className="text-sm font-semibold text-brand">Built for Nigerian creators</p>
-        <h1 className="mt-3 text-4xl font-bold md:text-6xl">Small Support. Big Impact.</h1>
-        <p className="mt-4 max-w-xl text-lg">
-          Support the people you believe in. A little something can make a big difference.
-        </p>
-        <div className="mt-8 flex flex-wrap gap-3">
-          <Link
-            to="/login"
-            className="inline-flex items-center gap-2 rounded-2xl bg-brand px-6 py-3 font-semibold text-white"
-          >
-            Get started
-            <ArrowRight size={18} />
-          </Link>
-          <Link
-            to="/discover"
-            className="rounded-2xl border border-ink-border px-6 py-3 font-semibold"
-          >
-            Discover creators
-          </Link>
-        </div>
+      <main className="mx-auto max-w-5xl space-y-16 px-4 pb-16 pt-8">
+        {/* Hero */}
+        <section className="space-y-5">
+          <span className="inline-flex items-center rounded-full border border-brand/40 bg-brand-soft px-3 py-1 text-xs font-medium text-brand">
+            Built for Nigerian creators
+          </span>
+          <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">
+            Small Support. Big Impact.
+          </h1>
+          <p className="max-w-xl text-base leading-relaxed opacity-80">
+            Support the people you believe in. A little something can make a big difference.
+          </p>
+          <div className="flex flex-wrap items-center gap-3 pt-1">
+            <Link
+              to="/signup"
+              className="inline-flex items-center justify-center rounded-full bg-brand px-5 py-3 text-sm font-semibold text-ink transition hover:opacity-90"
+            >
+              Get started
+            </Link>
+            <Link
+              to="/discover"
+              className="inline-flex items-center justify-center rounded-full border border-ink-border bg-ink px-5 py-3 text-sm font-medium transition hover:border-brand/50"
+            >
+              Discover creators
+            </Link>
+          </div>
+        </section>
 
         {/* Generic platform preview */}
-        <div className="mt-12 max-w-sm rounded-3xl border border-ink-border p-6">
-          <p className="text-xs uppercase tracking-wide text-brand">Creator page</p>
-          <h2 className="mt-2 text-xl font-bold">Your own support page</h2>
-          <p className="mt-2 text-sm">
+        <section className="rounded-3xl border border-ink-border bg-ink p-5 sm:p-7">
+          <div className="flex items-center gap-2.5 text-sm">
+            <Logo />
+            <span className="font-medium">Creator page</span>
+          </div>
+          <h2 className="mt-4 text-2xl font-semibold">Your own support page</h2>
+          <p className="mt-1.5 text-sm opacity-75">
             Create your personal page, share your link and let people support what you do.
           </p>
-          <div className="mt-6 grid grid-cols-3 gap-3">
+
+          <div className="mt-5 grid grid-cols-3 gap-2.5">
             {[
               { label: "₦500", value: 500 },
               { label: "₦1,000", value: 1000 },
@@ -148,114 +151,132 @@ export default function Landing() {
               );
             })}
           </div>
-          <button
-            type="button"
-            className="mt-4 flex w-full items-center justify-center gap-2 rounded-2xl bg-brand py-3 font-semibold text-white"
+
+          <Link
+            to={`/discover?amount=${selectedAmount ?? ""}`}
+            className="mt-4 flex w-full items-center justify-center gap-2 rounded-2xl bg-brand py-3.5 text-sm font-semibold text-ink transition hover:opacity-90"
           >
-            <Heart size={16} />
+            <Heart className="h-4 w-4" />
             Support a creator
-          </button>
-        </div>
-      </section>
+          </Link>
+        </section>
 
-      {/* How it works */}
-      <section className="mx-auto max-w-6xl px-4 py-16">
-        <h2 className="text-3xl font-bold">How it works</h2>
-        <p className="mt-2">Three simple steps. No technical knowledge needed.</p>
-        <div className="mt-8 grid gap-6 md:grid-cols-3">
-          {steps.map((step, index) => (
-            <div key={step.title} className="rounded-3xl border border-ink-border p-6">
-              <span className="text-sm font-bold text-brand">{index + 1}</span>
-              <h3 className="mt-2 text-lg font-semibold">{step.title}</h3>
-              <p className="mt-2 text-sm">{step.text}</p>
-            </div>
-          ))}
-        </div>
-      </section>
+        {/* How it works */}
+        <section className="space-y-6">
+          <div>
+            <h2 className="text-2xl font-semibold">How it works</h2>
+            <p className="mt-1 text-sm opacity-75">
+              Three simple steps. No technical knowledge needed.
+            </p>
+          </div>
+          <div className="grid gap-4 sm:grid-cols-3">
+            {steps.map((step, index) => (
+              <div
+                key={step.title}
+                className="rounded-2xl border border-ink-border bg-ink p-5"
+              >
+                <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-brand-soft text-xs font-bold text-brand">
+                  {index + 1}
+                </span>
+                <h3 className="mt-3 text-base font-semibold">{step.title}</h3>
+                <p className="mt-1.5 text-sm leading-relaxed opacity-75">{step.text}</p>
+              </div>
+            ))}
+          </div>
+        </section>
 
-      {/* Creator community */}
-      <section className="mx-auto max-w-6xl px-4 py-16">
-        <h2 className="text-3xl font-bold">Our creator community</h2>
-        <p className="mt-2">A space for people doing meaningful things.</p>
-        <p className="mt-4 text-2xl font-bold text-brand">
-          {creatorCount === null
-            ? "Growing together"
-            : `${creatorCount.toLocaleString()} ${creatorCount === 1 ? "creator" : "creators"} and counting`}
-        </p>
-        <p className="mt-2 max-w-xl">
-          Every creator has something worth sharing. Join the community, create your page and let people support what you do.
-        </p>
-        <Link
-          to="/login"
-          className="mt-6 inline-block rounded-2xl bg-brand px-6 py-3 font-semibold text-white"
-        >
-          Create your page
-        </Link>
-      </section>
+        {/* Creator community */}
+        <section className="rounded-3xl border border-brand/30 bg-brand-soft p-6 sm:p-8">
+          <h2 className="text-2xl font-semibold">Our creator community</h2>
+          <p className="mt-1 text-sm opacity-80">A space for people doing meaningful things.</p>
+          <p className="mt-4 text-3xl font-bold text-brand">
+            {creatorCount === null
+              ? "Growing together"
+              : `${creatorCount.toLocaleString()} ${creatorCount === 1 ? "creator" : "creators"} and counting`}
+          </p>
+          <p className="mt-2 max-w-xl text-sm opacity-80">
+            Every creator has something worth sharing. Join the community, create your page and let people support what you do.
+          </p>
+          <Link
+            to="/signup"
+            className="mt-5 inline-flex items-center gap-2 rounded-full bg-brand px-5 py-2.5 text-sm font-semibold text-ink transition hover:opacity-90"
+          >
+            Create your page <ArrowRight className="h-4 w-4" />
+          </Link>
+        </section>
 
-      {/* Features */}
-      <section className="mx-auto max-w-6xl px-4 py-16">
-        <h2 className="text-3xl font-bold">Features</h2>
-        <p className="mt-2">Everything you need, nothing you don’t.</p>
-        <div className="mt-8 grid gap-6 md:grid-cols-3">
-          {features.map(({ icon: Icon, title, text }) => (
-            <div key={title} className="rounded-3xl border border-ink-border p-6">
-              <Icon size={24} className="text-brand" />
-              <h3 className="mt-4 text-lg font-semibold">{title}</h3>
-              <p className="mt-2 text-sm">{text}</p>
-            </div>
-          ))}
-        </div>
-      </section>
+        {/* Features */}
+        <section className="space-y-6">
+          <div>
+            <h2 className="text-2xl font-semibold">Features</h2>
+            <p className="mt-1 text-sm opacity-75">Everything you need, nothing you don&apos;t.</p>
+          </div>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {features.map(({ icon: Icon, title, text }) => (
+              <div
+                key={title}
+                className="rounded-2xl border border-ink-border bg-ink p-5"
+              >
+                <Icon className="h-5 w-5 text-brand" />
+                <h3 className="mt-3 text-base font-semibold">{title}</h3>
+                <p className="mt-1.5 text-sm leading-relaxed opacity-75">{text}</p>
+              </div>
+            ))}
+          </div>
+        </section>
 
-      {/* Why */}
-      <section className="mx-auto max-w-6xl px-4 py-16">
-        <h2 className="text-3xl font-bold">Why doMeSmallThing?</h2>
-        <p className="mt-4 max-w-2xl">
-          Many creators want to be supported but find the tools too complicated, too foreign or too expensive for everyday Nigerians. doMeSmallThing keeps everything simple, priced in naira and designed for the way people here actually pay and share.
-        </p>
-      </section>
+        {/* Why */}
+        <section className="rounded-3xl border border-ink-border bg-ink p-6 sm:p-8">
+          <h2 className="text-2xl font-semibold">Why doMeSmallThing?</h2>
+          <p className="mt-3 text-sm leading-relaxed opacity-80 sm:text-base">
+            Many creators want to be supported but find the tools too complicated, too foreign or too expensive for everyday Nigerians. doMeSmallThing keeps everything simple, priced in naira and designed for the way people here actually pay and share.
+          </p>
+        </section>
 
-      {/* FAQ */}
-      <section className="mx-auto max-w-3xl px-4 py-16">
-        <h2 className="text-3xl font-bold">Frequently asked questions</h2>
-        <div className="mt-8 space-y-4">
-          {faqs.map((faq) => (
-            <details key={faq.q} className="rounded-2xl border border-ink-border p-5">
-              <summary className="flex cursor-pointer list-none items-center justify-between font-semibold">
-                {faq.q}
-                <span>+</span>
-              </summary>
-              <p className="mt-3 text-sm">{faq.a}</p>
-            </details>
-          ))}
-        </div>
-      </section>
+        {/* FAQ */}
+        <section className="space-y-4">
+          <h2 className="text-2xl font-semibold">Frequently asked questions</h2>
+          <div className="space-y-3">
+            {faqs.map((faq) => (
+              <details
+                key={faq.q}
+                className="group rounded-2xl border border-ink-border bg-ink p-4"
+              >
+                <summary className="flex cursor-pointer list-none items-center justify-between text-sm font-semibold">
+                  <span>{faq.q}</span>
+                  <span className="ml-4 text-brand transition group-open:rotate-45">+</span>
+                </summary>
+                <p className="mt-2.5 text-sm leading-relaxed opacity-75">{faq.a}</p>
+              </details>
+            ))}
+          </div>
+        </section>
 
-      {/* Final call to action */}
-      <section className="mx-auto max-w-6xl px-4 py-16 text-center">
-        <h2 className="text-3xl font-bold">Ready to receive your first support?</h2>
-        <p className="mt-2">Create your page in about two minutes.</p>
-        <Link
-          to="/login"
-          className="mt-6 inline-flex items-center gap-2 rounded-2xl bg-brand px-6 py-3 font-semibold text-white"
-        >
-          Get started
-          <ArrowRight size={18} />
-        </Link>
-      </section>
+        {/* Final call to action */}
+        <section className="rounded-3xl border border-ink-border bg-ink p-6 text-center sm:p-10">
+          <h2 className="text-2xl font-semibold sm:text-3xl">
+            Ready to receive your first support?
+          </h2>
+          <p className="mt-2 text-sm opacity-75">Create your page in about two minutes.</p>
+          <Link
+            to="/signup"
+            className="mt-5 inline-flex items-center justify-center rounded-full bg-brand px-6 py-3 text-sm font-semibold text-ink transition hover:opacity-90"
+          >
+            Get started
+          </Link>
+        </section>
+      </main>
 
       {/* Footer */}
-      <footer className="border-t border-ink-border">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-8 text-sm">
-          <Logo />
-          <nav className="flex gap-4">
-            <Link to="/discover">Discover</Link>
-            <Link to="/help">Help</Link>
-            <Link to="/privacy">Privacy</Link>
-            <Link to="/terms">Terms</Link>
-          </nav>
-          <p>© {new Date().getFullYear()} doMeSmallThing. Made in Nigeria.</p>
+      <footer className="border-t border-ink-border px-4 py-8">
+        <div className="mx-auto flex max-w-5xl flex-col items-center justify-between gap-4 text-sm opacity-75 sm:flex-row">
+          <div className="flex flex-wrap items-center gap-5">
+            <Link to="/discover" className="hover:opacity-100">Discover</Link>
+            <Link to="/help" className="hover:opacity-100">Help</Link>
+            <Link to="/privacy" className="hover:opacity-100">Privacy</Link>
+            <Link to="/terms" className="hover:opacity-100">Terms</Link>
+          </div>
+          <p>&copy; {new Date().getFullYear()} doMeSmallThing. Made in Nigeria.</p>
         </div>
       </footer>
     </div>
