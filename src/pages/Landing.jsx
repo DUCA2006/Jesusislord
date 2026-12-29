@@ -256,11 +256,14 @@ export default function Landing() {
           </h2>
           <p className="mt-2 text-sm opacity-75">Create your page in about two minutes.</p>
           <Link
-            to="/signup"
+            to="/signin"
             className={`mt-5 inline-flex items-center justify-center rounded-full px-6 py-3 text-sm font-semibold ${PRIMARY_BTN}`}
           >
             Get started
           </Link>
+          
+          
+      
         </section>
       </main>
 
